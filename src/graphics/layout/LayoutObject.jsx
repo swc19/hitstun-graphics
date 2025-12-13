@@ -5,6 +5,7 @@ import styled from 'styled-components';
 import HitstunImage from '../assets/images/Logo_Transparent_Background.png'
 import BruCityImage from '../assets/images/Bru_City.png'
 import CommunityImage from '../assets/images/Community_Logo.png'
+import CountryFlags from '../assets/images/country_flags/*.svg'
 
 const NODECG_BUNDLE = 'nodecg-smashcontrol-react';
 
@@ -29,7 +30,7 @@ export const LayoutObject = () => {
             <Player1Info>
 				<PlayerCamera></PlayerCamera>
 				<PlayerScore>{setInfo.player1score}</PlayerScore>
-				<PlayerCountry></PlayerCountry>
+				<PlayerCountry src={CountryFlags[setInfo.player1country]}></PlayerCountry>
                 <PlayerName><ReactFitty minSize={12} maxSize={32}>{setInfo.player1tag}</ReactFitty></PlayerName>
                 <PlayerPorts>
 					<Port filled={Number(setInfo.player1port) === 1} portnum={1}></Port>
@@ -42,7 +43,7 @@ export const LayoutObject = () => {
             <Player2Info>
 				<PlayerCamera></PlayerCamera>
 				<PlayerScore>{setInfo.player2score}</PlayerScore>
-				<PlayerCountry></PlayerCountry>
+				<PlayerCountry src={CountryFlags[setInfo.player2country]}></PlayerCountry>
                 <PlayerName><ReactFitty minSize={12} maxSize={32}>{setInfo.player2tag}</ReactFitty></PlayerName>
                 <PlayerPorts>
 					<Port filled={Number(setInfo.player2port) === 1} portnum={1}></Port>
@@ -101,7 +102,7 @@ const Container = styled.div`
 
 const Player1Info = styled.div`
     display: grid;
-	grid-template-columns: 40px 40px 220px;
+	grid-template-columns: 40px 60px 200px;
     grid-template-rows: 500px 60px 60px;
 	background: #43858C;
     position: absolute;
@@ -124,13 +125,13 @@ const PlayerScore = styled.div`
     color: black;
     width: 40px;
 	height: 100%;
-    font-size: 40px;
+    font-size: 42px;
+	line-height: 60px;
 	grid-row-start: 2;
 `
-const PlayerCountry = styled.div`
+const PlayerCountry = styled.img`
 	grid-column-start: 2;
-	width: 40px;
-	height: 60px;
+	margin: auto;
 `
 
 const PlayerName = styled.div`
@@ -138,6 +139,7 @@ const PlayerName = styled.div`
     height: 100%;
     width: 95%;
     line-height: 60px;
+	margin-left: 5px;
 	margin-right: 5px;
 `
 
@@ -154,7 +156,7 @@ const PlayerPorts = styled.div`
 
 const Player2Info = styled.div`
     display: grid;
-	grid-template-columns: 40px 40px 220px;
+	grid-template-columns: 40px 60px 200px;
     grid-template-rows: 500px 60px 60px;
 	background: #43858C;
     position: absolute;
