@@ -19,7 +19,12 @@
         "height": 1080
       },
       {
-        "file": "break.html",
+        "file": "brb.html",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "file": "mid-match-screen.html",
         "width": 1920,
         "height": 1080
       }

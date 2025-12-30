@@ -5,6 +5,7 @@ import styled from 'styled-components';
 import HitstunImage from '../assets/images/Logo_Transparent_Background.png'
 import BruCityImage from '../assets/images/Bru_City.png'
 import CommunityImage from '../assets/images/Community_Logo.png'
+import RemixImage from '../assets/images/remixlogo_updated.png'
 import CountryFlags from '../assets/images/country_flags/*.svg'
 
 const NODECG_BUNDLE = 'nodecg-smashcontrol-react';
@@ -13,7 +14,7 @@ export const LayoutObject = () => {
     const [setInfo] = useReplicant('setInfo', {}, {namespace: NODECG_BUNDLE});
 	const [currentIndex, setCurrentIndex] = useState(0);
 	useEffect(() => {
-		const id = setInterval(() => setCurrentIndex((prev) => (prev + 1) % 2), 15000);
+		const id = setInterval(() => setCurrentIndex((prev) => (prev + 1) % 3), 15000);
 
 		return () => {
 		clearInterval(id);
@@ -58,6 +59,7 @@ export const LayoutObject = () => {
 			<SponsorImages>
 				<Sponsor className={`sponsor-image ${(currentIndex === 0)? 'active': ''}`} src={BruCityImage} />
 				<Sponsor className={`sponsor-image ${(currentIndex === 1)? 'active': ''}`} src={CommunityImage} />
+				<Sponsor className={`sponsor-image ${(currentIndex === 2)? 'active': ''}`} src={RemixImage} />
 			</SponsorImages>
         </Container>
     )
